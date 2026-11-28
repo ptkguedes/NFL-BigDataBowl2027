@@ -32,7 +32,7 @@ Top speed in the 40 is essentially the same number twice, and the flying middle 
 
 Across the drills with two attempts, the median agreement is 0.27 for peak acceleration in the first second, 0.17 for distance covered in that second, and 0.14 for time to reach 3 yards per second. A fitted sprint curve is worse: the initial acceleration term agrees at 0.06 and the time-constant at 0.11. The tracking-derived 0-to-10 yard split of the 40 agrees at only 0.26 (375 pairs). That is a different instrument from the official electronic 10-yard split. At 10 pictures a second the first step is two to four frames, so these numbers are mostly which frames the chip happened to catch.
 
-**Figure 1.** Placeholder, not stored in the repository. The reliability map: each point is one drill measurement, attempt-to-attempt agreement against how long a window it uses, with the stable in-game measurements marked beside them. Feed it from the attempt-agreement file (`reliability.csv`) and the odd-versus-even game file (`game_metric_reliability.csv`). The 40 splits are in `forty_split_reliability.csv`.
+**Figure 1.** What 10 Hz tracking repeats, and what repeats on Sunday. Each point is one measurement. Combine points are attempt versus attempt. In-game points are odd plays versus even plays. The dashed line is agreement of 0.50. The notebook draws it from `reliability.csv`, `game_metric_reliability.csv`, and `forty_split_reliability.csv`.
 
 The same players' in-game numbers, split into odd and even plays, do repeat. Defensive-line get-off agrees at 0.97 and pressure rate at 0.76 (69 linemen). An offensive lineman's speed in the first second of a pass set agrees at 0.98, and the peak pressure probability he allows at 0.89 (66 linemen). A defensive back's burst in the second after the throw agrees at 0.86 (80 backs). Receiver yards after the catch, relative to expectation, agrees at only 0.49 (74 receivers). The Sunday measurements that matter are stable. The Combine measurements of the first step are not.
 
@@ -91,7 +91,7 @@ Next Gen Stats already estimates completion probability and separation. The 2021
 - Track: University, solo author. Leave the Grand Prize track empty.
 - At or under 2,000 words, fewer than 10 tables or figures, attached public notebook. Part A has 2 tables and 1 figure.
 - Do not attach or quote row-level competition data, and do not add a per-player table. The working player files from the 2026-11-27 scan stay off git.
-- The notebook in this repo still draws the older retention figures. Figure 1 in Part A is a placeholder. Draw it from `reliability.csv`, `game_metric_reliability.csv`, and `forty_split_reliability.csv` before submitting. Table 2 is fed by `candidates.csv` except the pass-rush-drill row, which is in the scan summary (added after the reliability screen, before its outcome was read, and counted in the Holm family of seven).
+- The submission notebook draws Figure 1 from `notebooks/aggregates/reliability.csv`, `game_metric_reliability.csv`, and `forty_split_reliability.csv`. It does not draw a per-player retention scatter. Table 2 in Part A is fed by `candidates.csv` except the pass-rush-drill row, which is in the scan summary (added after the reliability screen, before its outcome was read, and counted in the Holm family of seven).
 
 ### Number notes for the reliability lead
 
