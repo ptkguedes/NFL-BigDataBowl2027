@@ -1,0 +1,12 @@
+game_metric,split_half_SB,n_players
+dl_getoff,0.9654877147264707,69
+dl_pressure_rate,0.7612810127038289,69
+dl_snap_dist_1s,0.9754176722812679,69
+ol_pressure_allowed_rate,0.7483174090840063,66
+ol_peak_pressure_prob,0.8888574962296869,66
+ol_set_speed_1s,0.9814298511495108,66
+ol_set_dist_1s,0.9883619062159618,66
+rec_yacoe,0.4883141327339033,74
+rec_speed_after_catch,0.475555882685835,74
+db_release_burst,0.8562147015956766,80
+db_release_accel,0.9259573571150499,80

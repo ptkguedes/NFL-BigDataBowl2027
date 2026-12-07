@@ -88,7 +88,7 @@ Plays with no `pass_forward` timestamp are dropped. Event names that record the 
 - `outputs/effects_cb_threat_calibration.csv` — grouped-CV reliability bins.
 - `outputs/effects_cb_threat_metrics.csv` — Brier, log loss, ECE, sample size, and the threat definition.
 
-The notebook section "Exploratory cornerbacks" draws the two figures with `bdb2027.figures.figure_cb_coverage` and `figure_threat_effects`. Like Figure 1, the coverage figure has one point per player. Do not export it outside Kaggle.
+The notebook section "Exploratory cornerbacks" can draw `bdb2027.figures.figure_cb_coverage` and `figure_threat_effects`. The coverage figure has one point per player. Do not export it outside Kaggle. The submission notebook does not draw it. Figure 1 of the write-up is the aggregate reliability map.
 
 Limits to keep in mind: the credit rule still sees only draftee-on-draftee targets, the per-cornerback samples are small, the intervals treat the shrinkage prior as known, and nothing here adjusts for opponent, throw quality, or drops. It is not one of the six pre-registered tests.
 

@@ -4,11 +4,20 @@ import matplotlib
 
 matplotlib.use("Agg")
 
+from pathlib import Path  # noqa: E402
+
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import pytest  # noqa: E402
 
 from bdb2027.alignment import cushion_check  # noqa: E402
-from bdb2027.figures import figure_forest, figure_retention_scatter, forest_rows  # noqa: E402
+from bdb2027.figures import (  # noqa: E402
+    figure_forest,
+    figure_reliability_map,
+    figure_retention_scatter,
+    forest_rows,
+    reliability_map_points,
+)
 from bdb2027.scenarios import (  # noqa: E402
     observed_targets_per_db_season,
     posterior_draws,
@@ -90,7 +99,7 @@ def test_cushion_check_compares_censored_and_detected() -> None:
 def test_figures_draw_without_writing_files(tmp_path) -> None:
     before = set(tmp_path.iterdir())
     fig1 = figure_retention_scatter(_db_players())
-    assert "Figure 1" in fig1.axes[0].get_title()
+    assert "not a submission figure" in fig1.axes[0].get_title()
     effects = pd.DataFrame(
         {
             "test_id": ["db_secondary_retention_epa"],
@@ -110,5 +119,36 @@ def test_figures_draw_without_writing_files(tmp_path) -> None:
     )
     assert len(forest_rows(effects, robustness)) == 2
     fig2 = figure_forest(effects, robustness)
-    assert "Figure 2" in fig2.axes[0].get_title()
+    assert "not in the submission write-up" in fig2.axes[0].get_title()
     assert set(tmp_path.iterdir()) == before
+
+
+def test_reliability_map_marks_forty_top_speed_and_get_off() -> None:
+    root = Path(__file__).resolve().parents[1] / "notebooks" / "aggregates"
+    reliability = pd.read_csv(root / "reliability.csv")
+    game = pd.read_csv(root / "game_metric_reliability.csv")
+    forty = pd.read_csv(root / "forty_split_reliability.csv")
+    points = reliability_map_points(reliability, game, forty)
+    assert "nfl_id" not in points.columns
+    top = points.loc[points["label"].eq("40 top speed"), "r"]
+    assert len(top) == 1
+    assert top.iloc[0] == pytest.approx(0.9865, abs=1e-3)
+    flying = points.loc[points["metric"].eq("trk_10_20"), "r"]
+    assert flying.iloc[0] == pytest.approx(0.977, abs=1e-3)
+    tracking = points.loc[points["label"].eq("Tracking 0-10"), "r"]
+    assert tracking.iloc[0] == pytest.approx(0.263, abs=1e-3)
+    get_off = points.loc[points["label"].eq("Get-off"), "r"]
+    assert get_off.iloc[0] == pytest.approx(0.965, abs=1e-3)
+    # The write-up's nine-drill medians: first-second acceleration and time to 3 yd/s.
+    first_second = points.loc[
+        points["metric"].eq("amax_1s") & points["source"].eq("combine"), "r"
+    ]
+    assert first_second.median() == pytest.approx(0.27, abs=0.01)
+    time_to_three = points.loc[
+        points["metric"].eq("t_to_3") & points["source"].eq("combine"), "r"
+    ]
+    assert time_to_three.median() == pytest.approx(0.14, abs=0.01)
+    fig = figure_reliability_map(reliability, game, forty)
+    assert "Figure 1" in fig.axes[0].get_title()
+    empty = figure_reliability_map(reliability.iloc[0:0], game.iloc[0:0], forty.iloc[0:0])
+    assert "Figure 1" in empty.axes[0].get_title()

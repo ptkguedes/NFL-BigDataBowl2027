@@ -12,7 +12,7 @@ O rascunho da submissão está em [docs/WRITEUP_DRAFT.md](docs/WRITEUP_DRAFT.md)
 
 ## Achados principais
 
-Os valores abaixo são os arredondamentos da Parte A do write-up. A Parte B guarda mais casas decimais da mesma varredura. As tabelas citadas lá (`reliability.csv`, `candidates.csv` e as outras) não estão neste repositório, e a linha de comando não as recalcula. A ferramenta continua rodando a família anterior de seis testes, descrita mais abaixo.
+Os valores abaixo são os arredondamentos da Parte A do write-up. A Parte B guarda mais casas decimais da mesma varredura. As tabelas agregadas estão em `notebooks/aggregates/` (`reliability.csv`, `game_metric_reliability.csv`, `forty_split_reliability.csv` e `candidates.csv`). Não têm linhas de jogador. A linha de comando não as recalcula. O notebook de submissão desenha a Figura 1, o mapa de confiabilidade, a partir das três primeiras. A ferramenta continua rodando a família anterior de seis testes, descrita mais abaixo.
 
 - **O rastreamento do Combine repete a velocidade máxima, não o primeiro passo.** Depois de tirar a média da classe de draft, a concordância entre tentativas é 0,99 para a velocidade máxima das 40 jardas e 0,98 para o split voador de 10 a 20 jardas (375 jogadores com dois reps utilizáveis). Nos drills com duas tentativas, a concordância mediana é 0,27 para o pico de aceleração no primeiro segundo, 0,17 para a distância coberta nesse segundo e 0,14 para o tempo até 3 jardas por segundo.
 - **Uma correlação forte de defensive back não sobrevive à própria régua.** A velocidade mantida na quebra do backpedal de 45 graus acompanha o EPA permitido em cerca de -0,60 (intervalo -0,81 a -0,25, 26 backs). Dentro desta amostra não é o acaso de um jogador só: as correlações parciais ficam em cerca de -0,57 a -0,60 depois da posição no draft e depois do tempo das 40 jardas, e tirar qualquer jogador deixa a correlação entre -0,71 e -0,52. A medida em si não se repete. Duas tentativas válidas concordam em 0,17 (10 pares, intervalo -0,56 a 0,75). De 241 tentativas, 171 (71%) não mostram quebra dentro da janela de busca, então não têm número de retenção. Uma medida que concorda consigo mesma em 0,17 não sustenta correlação mais forte que cerca de 0,41 nem com um desfecho perfeito, e -0,60 está acima desse teto. No domingo ela também não aparece onde deveria: a separação permitida é -0,03 (26 backs), e a velocidade de fechamento no lançamento é +0,17 (20 corners), o sentido errado. O write-up trata -0,60 como acaso, não como traço para draftar.
@@ -25,7 +25,7 @@ O pacote responde duas perguntas pré-registradas. Tight ends: explosividade e f
 
 As emendas datadas A1-A6 (2026-11-15) estão em `src/bdb2027/preregistration.py`. As comparações são dentro da classe de draft, com intervalo de Fisher e um limiar de Bonferroni para a família de seis testes (`0,05 / 6`). Uma linha com menos de 20 jogadores fica marcada como `small_n`.
 
-A varredura de confiabilidade de 2026-11-27 é uma passagem posterior. Não é mais uma flag da linha de comando. O notebook deste repositório ainda desenha as figuras antigas de retenção. A Figura 1 do write-up é um espaço reservado.
+A varredura de confiabilidade de 2026-11-27 é uma passagem posterior. Não é mais uma flag da linha de comando. O notebook de submissão desenha a Figura 1 a partir das tabelas agregadas em `notebooks/aggregates/`. Ele não desenha o gráfico antigo de retenção, um ponto por jogador, como figura da submissão. As figuras precisam de `matplotlib`, que está em `requirements-dev.txt`.
 
 ## Stack
 
@@ -61,7 +61,7 @@ Um arquivo externo de ratings só entra com `--enable-external-benchmark`. Ratin
 .venv/bin/pytest
 ```
 
-44 funções de teste, só em fixtures sintéticos. Elas não leem os dados da competição. `tests/test_writeup.py` também confere se o texto da submissão fica em no máximo 2.000 palavras e em menos de 10 tabelas e figuras.
+45 funções de teste. Elas não leem os dados da competição. Uma confere se a Figura 1 marca a velocidade máxima das 40 jardas e o get-off nas tabelas agregadas publicadas. `tests/test_writeup.py` também confere se o texto da submissão fica em no máximo 2.000 palavras e em menos de 10 tabelas e figuras.
 
 ## Layout
 
@@ -167,7 +167,7 @@ Jogadas sem timestamp de `pass_forward` são descartadas. Nomes de evento que re
 - `outputs/effects_cb_threat_calibration.csv` — bins de confiabilidade da validação cruzada agrupada.
 - `outputs/effects_cb_threat_metrics.csv` — Brier, log loss, ECE, tamanho de amostra e a definição de ameaça.
 
-A seção "Exploratory cornerbacks" do notebook desenha as duas figuras com `bdb2027.figures.figure_cb_coverage` e `figure_threat_effects`. Como a Figura 1, a figura de cobertura tem um ponto por jogador. Não exporte isso para fora do Kaggle.
+A seção "Exploratory cornerbacks" pode desenhar `bdb2027.figures.figure_cb_coverage` e `figure_threat_effects`. A figura de cobertura tem um ponto por jogador. Não exporte isso para fora do Kaggle. O notebook de submissão não a desenha. A Figura 1 do write-up é o mapa agregado de confiabilidade.
 
 Limites para ter em mente: a regra de crédito ainda vê só alvos de draftado contra draftado, as amostras por cornerback são pequenas, os intervalos tratam a priori de encolhimento como conhecida, e nada aqui ajusta por adversário, qualidade do lançamento ou drops. Não é um dos seis testes pré-registrados.
 

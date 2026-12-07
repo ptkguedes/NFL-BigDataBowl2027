@@ -12,7 +12,7 @@ The draft write-up is [docs/WRITEUP_DRAFT.md](docs/WRITEUP_DRAFT.md) (Part A rew
 
 ## Key findings
 
-The figures below are the rounded values in Part A of the write-up. Part B of that file keeps more decimal places from the same scan. The scan tables named there (`reliability.csv`, `candidates.csv`, and the others) are not in this repository, and the command-line tool does not recompute them. The tool still runs the earlier six-test family in [docs/METHODS.md](docs/METHODS.md).
+The figures below are the rounded values in Part A of the write-up. Part B of that file keeps more decimal places from the same scan. The aggregate scan tables are in `notebooks/aggregates/` (`reliability.csv`, `game_metric_reliability.csv`, `forty_split_reliability.csv`, and `candidates.csv`). They have no player rows. The command-line tool does not recompute them. The submission notebook, `notebooks/bdb2027_combine_to_nfl.ipynb`, draws Figure 1, the reliability map, from the first three. The tool still runs the earlier six-test family in [docs/METHODS.md](docs/METHODS.md).
 
 - **Combine tracking repeats top speed, not the first step.** After the draft-class average is removed, attempt-to-attempt agreement is 0.99 for 40-yard-dash top speed and 0.98 for the flying 10-to-20 split (375 players with two usable reps). Across drills with two attempts, median agreement is 0.27 for peak acceleration in the first second, 0.17 for distance covered in that second, and 0.14 for time to reach 3 yards per second.
 - **A striking defensive-back correlation does not survive its own ruler.** Speed kept through the 45-degree backpedal break lines up with EPA allowed at about -0.60 (interval -0.81 to -0.25, 26 backs). Inside this sample it is not one player's fluke: partial correlations stay about -0.57 to -0.60 after draft slot and after 40 time, and dropping any one player leaves the correlation between -0.71 and -0.52. The measure itself does not repeat. Two valid attempts agree at 0.17 (10 pairs, interval -0.56 to 0.75). Of 241 attempts, 171 (71%) never show a break inside the search window, so they have no retention number. A measure that agrees with itself at 0.17 cannot support a correlation stronger than about 0.41 even if the outcome were perfect, and -0.60 sits above that ceiling. On Sundays it also fails to show up: separation allowed is -0.03 (26 backs), and closing speed at the throw is +0.17 (20 corners), the wrong direction. The write-up treats -0.60 as chance, not as a trait to draft on.
@@ -25,7 +25,7 @@ The package answers two pre-registered questions. For tight ends: do Combine exp
 
 Dated amendments A1-A6 (2026-11-15) are recorded in `src/bdb2027/preregistration.py`. Comparisons are within draft class, with a Fisher interval and one Bonferroni threshold for the six-test family (`0.05 / 6`). A row with fewer than 20 players is marked `small_n`.
 
-The 2026-11-27 reliability scan is a later pass. It is not another flag on the command line. The notebook in this repo still draws the older retention figures. Figure 1 in the write-up is a placeholder.
+The 2026-11-27 reliability scan is a later pass. It is not another flag on the command line. The submission notebook draws Figure 1 from the aggregate tables in `notebooks/aggregates/`. It does not draw the older per-player retention scatter as a submission figure. Plotting needs `matplotlib`, which is in `requirements-dev.txt`.
 
 ## Stack
 
@@ -61,7 +61,7 @@ An external rating file is off unless you pass `--enable-external-benchmark`. Ma
 .venv/bin/pytest
 ```
 
-44 test functions run on synthetic fixtures only. They do not read competition data. `tests/test_writeup.py` also checks that the submission text stays at or under 2,000 words and under 10 tables and figures.
+45 test functions. They do not read competition data. One checks that Figure 1 marks 40 top speed and get-off on the published aggregate tables. `tests/test_writeup.py` also checks that the submission text stays at or under 2,000 words and under 10 tables and figures.
 
 ## Repository layout
 
